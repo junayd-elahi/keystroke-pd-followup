@@ -28,7 +28,7 @@ print(keys["User"].nunique(), "users with keystrokes")
 print(keys[["Hold", "Latency", "Flight"]].describe())
 
 
-out = Path("data")
+out = Path(data_dir)
 out.mkdir(exist_ok=True)
 users.to_pickle(out / "users.pkl")
 keys.to_pickle(out / "keys.pkl")

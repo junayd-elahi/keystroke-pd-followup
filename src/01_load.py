@@ -1,4 +1,5 @@
 import pandas as pd
+from pathlib import Path
 from config import *
 
 def read_user(path):
@@ -25,3 +26,9 @@ keys = pd.concat([read_keys(p) for p in keys_dir.glob("*.txt")], ignore_index=Tr
 print(keys.shape)
 print(keys["User"].nunique(), "users with keystrokes")
 print(keys[["Hold", "Latency", "Flight"]].describe())
+
+
+out = Path("data")
+out.mkdir(exist_ok=True)
+users.to_pickle(out / "users.pkl")
+keys.to_pickle(out / "keys.pkl")

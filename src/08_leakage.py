@@ -32,3 +32,10 @@ for _ in range(20):
     fake_rows.append(auc(fake, rows))
     fake_persons.append(auc(fake, persons))
 print(f"Fake labels  row-wise {np.mean(fake_rows):.2f}  person-wise {np.mean(fake_persons):.2f}")
+
+person_label = pd.Series(real, index=people).groupby(level=0).first()
+perm = []
+for s in range(10):
+    shuffled = pd.Series(rng.permutation(person_label.to_numpy()), index=person_label.index)
+    perm.append(auc(shuffled.loc[people].to_numpy(), StratifiedGroupKFold(5, shuffle=True, random_state=s)))
+print(f"Shuffled real labels person-wise: mean {np.mean(perm):.2f}, range {min(perm):.2f}-{max(perm):.2f}")

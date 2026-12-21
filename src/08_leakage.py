@@ -11,11 +11,14 @@ users = pd.read_pickle(data_dir / "users_clean.pkl").set_index("User")
 people = win.index.get_level_values("User")
 real = (users.loc[people, "Parkinsons"] == "True").astype(int).to_numpy()
 
-model = make_pipeline(StandardScaler(), RandomForestClassifier(n_estimators=300, random_state=0))
+model = make_pipeline(StandardScaler(), RandomForestClassifier(n_estimators=300, random_state=0, n_jobs=1))
 
 def auc(y, cv):
     groups = people if isinstance(cv, StratifiedGroupKFold) else None
-    return cross_val_score(model, win, y, groups=groups, cv=cv, scoring="roc_auc").mean()
+    return cross_val_score(model, win, y, groups=groups, cv=cv, scoring="roc_auc", n_jobs=1).mean()
+
+def grouped_mean(y):
+    return np.mean([auc(y, StratifiedGroupKFold(5, shuffle=True, random_state=s)) for s in range(10)])
 
 rows = StratifiedKFold(5, shuffle=True, random_state=0)
 persons = StratifiedGroupKFold(5, shuffle=True, random_state=0)
@@ -33,9 +36,15 @@ for _ in range(20):
     fake_persons.append(auc(fake, persons))
 print(f"Fake labels  row-wise {np.mean(fake_rows):.2f}  person-wise {np.mean(fake_persons):.2f}")
 
+obs = np.mean(pw)
 person_label = pd.Series(real, index=people).groupby(level=0).first()
-perm = []
-for s in range(10):
+null = []
+for i in range(100):
     shuffled = pd.Series(rng.permutation(person_label.to_numpy()), index=person_label.index)
-    perm.append(auc(shuffled.loc[people].to_numpy(), StratifiedGroupKFold(5, shuffle=True, random_state=s)))
-print(f"Shuffled real labels person-wise: mean {np.mean(perm):.2f}, range {min(perm):.2f}-{max(perm):.2f}")
+    null.append(grouped_mean(shuffled.loc[people].to_numpy()))
+    print(i, round(null[-1], 3))
+null = np.array(null)
+p_low = (1 + (null <= obs).sum()) / (len(null) + 1)
+print(f"Real person-wise {obs:.3f}; shuffled mean {null.mean():.3f}, "
+      f"95% range {np.percentile(null, 2.5):.3f}-{np.percentile(null, 97.5):.3f}, p(low) = {p_low:.3f}")
+pd.Series(null).to_csv(data_dir / "grouped_null.csv", index=False)

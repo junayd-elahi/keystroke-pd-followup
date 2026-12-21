@@ -47,4 +47,8 @@ null = np.array(null)
 p_low = (1 + (null <= obs).sum()) / (len(null) + 1)
 print(f"Real person-wise {obs:.3f}; shuffled mean {null.mean():.3f}, "
       f"95% range {np.percentile(null, 2.5):.3f}-{np.percentile(null, 97.5):.3f}, p(low) = {p_low:.3f}")
-pd.Series(null).to_csv(data_dir / "grouped_null.csv", index=False)
+pd.Series(null, name="null_auc").to_csv(data_dir / "grouped_null.csv", index=False)
+pd.DataFrame({"split": ["row-wise", "person-wise"],
+              "real": [auc(real, rows), obs],
+              "fake": [np.mean(fake_rows), np.mean(fake_persons)]}
+             ).to_csv(data_dir / "leakage_bars.csv", index=False)

@@ -4,7 +4,7 @@ For my undergraduate dissertation, I used everyday typing data to investigate wh
 
 **Could the model still score highly if I gave each person a random label?**
 
-Yes. When I split the data by monthly record, the same person could appear in training and testing. A random forest scored **0.91 AUC on reported PD status and 0.95 on random labels**. When I kept each person entirely in one fold, the random-label score fell to **0.51**.
+Yes. When I split the data by monthly record, the same person could appear in training and testing. Across ten splits, a random forest averaged **0.944 AUC on reported PD status and 0.949 on shuffled labels**. When I kept each person entirely in one fold, these fell to **0.380** and **0.497**.
 
 ## Why the split matters
 
@@ -84,7 +84,7 @@ python src/11_matched_dose.py
 <details>
 <summary>Full pipeline and script order</summary>
 
-Run the scripts below in order, starting with `python src/01_load.py`. The numbering skips 09 because the matched experiment in 11 replaced the earlier overlap analysis.
+Run the scripts below in numerical order, starting with `python src/01_load.py`, but run 13 last because it draws figures from the tables that 08, 10, 11 and 14 write. The numbering skips 09 because the matched experiment in 11 replaced the earlier overlap analysis. Scripts 19 and 23 read the tables from 11 and 12.
 
 | Script | Purpose |
 |---|---|
@@ -99,7 +99,17 @@ Run the scripts below in order, starting with `python src/01_load.py`. The numbe
 | [10_thresholds.py](src/10_thresholds.py) | Repeat the baseline with thresholds from 250 to 8,000 keystrokes |
 | [11_matched_dose.py](src/11_matched_dose.py) | Vary participant overlap while holding training size and class counts fixed |
 | [12_potential_solution.py](src/12_potential_solution.py) | Test whether the spread of monthly features carries information about PD, against typing volume alone |
-| [13_figures.py](src/13_figures.py) | Draw the three paper figures from the CSV tables into `figures/` |
+| [13_figures.py](src/13_figures.py) | Draw the three paper figures from the CSV tables into `figures/` (run last) |
+| [14_robustness.py](src/14_robustness.py) | Repeat record-wise splits over ten seeds with label permutations, and check the timer pattern and age |
+| [15_cohort_flow.py](src/15_cohort_flow.py) | Count participants, keystrokes and months at each cleaning step |
+| [16_variance.py](src/16_variance.py) | Split feature variance into status, between-participant and within-participant parts |
+| [17_matching.py](src/17_matching.py) | Match first and last months by account, compare matched and unmatched accounts, and test a smaller reference sample |
+| [18_copy_label.py](src/18_copy_label.py) | Score the copy-the-closest-label rule and count same-account pairs in record-wise splits |
+| [19_pair_changes.py](src/19_pair_changes.py) | Break the matched experiment's ROC-AUC change into test pairs by overlap |
+| [20_participant_checks.py](src/20_participant_checks.py) | Bootstrap the pooled participant-level ROC-AUC and repeat it without the conflicting controls |
+| [21_adams_control.py](src/21_adams_control.py) | Supplement A: fit the LDA step inside training folds or on all labels |
+| [22_sensitivity.py](src/22_sensitivity.py) | Supplement B: record coverage, duplicate events and the most frequent hold times |
+| [23_cohorts_and_models.py](src/23_cohorts_and_models.py) | Supplement C: cohort descriptions, model sensitivity and Holm-adjusted p-values |
 
 </details>
 

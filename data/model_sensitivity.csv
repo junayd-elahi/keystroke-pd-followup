@@ -1,0 +1,6 @@
+analysis,logistic regression,random forest
+"one record per participant, n = 131",0.5133909774436091,0.44125375939849626
+"one record per participant, n = 98",0.5590166666666666,0.4923270833333333
+monthly records,0.5429991111435808,0.3799231037729723
+"monthly records, equal weight per participant",0.5213301856044502,0.4094339974726003
+"monthly records, one mean score per participant",0.5236166666666666,0.40049583333333333

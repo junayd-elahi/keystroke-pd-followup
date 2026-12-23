@@ -23,9 +23,10 @@ for t in [250, 500, 1000, 2000, 4000, 8000]:
     keep = counts[counts >= t].index
     feats = features(keys[keys["User"].isin(keep)], ["User"]).dropna()
     y = (users.loc[feats.index, "Parkinsons"] == "True").astype(int)
-    auc = cross_val_score(model, feats, y, cv=cv, scoring="roc_auc").mean()
-    rows.append({"min_keys": t, "n": len(y), "pd": y.sum(), "hc": len(y) - y.sum(), "auc": round(auc, 3)})
+    scores = cross_val_score(model, feats, y, cv=cv, scoring="roc_auc").reshape(10, 5).mean(axis=1)
+    for repeat, auc in enumerate(scores):
+        rows.append({"min_keys": t, "n": len(y), "pd": y.sum(), "hc": len(y) - y.sum(), "repeat": repeat, "auc": auc})
 
 res = pd.DataFrame(rows)
-print(res)
+print(res.groupby(["min_keys", "n", "pd", "hc"])["auc"].agg(["mean", "min", "max"]).round(3))
 res.to_csv(data_dir / "thresholds.csv", index=False)

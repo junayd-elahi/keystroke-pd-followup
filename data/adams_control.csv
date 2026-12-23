@@ -1,0 +1,5 @@
+rule,pd,controls,lda_fitted_on,reported,permuted
+mild only,19,33,training folds,0.4125,0.5093541666666667
+mild only,19,33,all labels (invalid),0.8375,0.8601875
+include blank,20,33,training folds,0.4458333333333334,0.5014166666666667
+include blank,20,33,all labels (invalid),0.8791666666666668,0.8543958333333335

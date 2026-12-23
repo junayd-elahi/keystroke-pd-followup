@@ -1,0 +1,9 @@
+check,value
+extra copies removed,178166
+same months kept,True
+nearest month from the same account,350
+first to last matched,81
+"reported, 0 represented",0.4154
+"reported, 50 represented",0.66849375
+"permuted, 0 represented",0.44411249999999997
+"permuted, 50 represented",0.6963166666666667

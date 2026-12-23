@@ -53,7 +53,7 @@ hold_all, lat_all = adams_features(keys)
 rng = np.random.default_rng(0)
 rows = []
 for rule, keep in [("mild only", no_levodopa & (control | mild)), ("include blank", no_levodopa & (control | mild | blank))]:
-    ids = users.index[keep]
+    ids = users.index[keep].sort_values()
     hold, lat = hold_all.loc[ids].to_numpy(), lat_all.loc[ids].to_numpy()
     y = (users.loc[ids, "Parkinsons"] == "True").astype(int).to_numpy()
     perms = [rng.permutation(y) for _ in range(PERMS)]

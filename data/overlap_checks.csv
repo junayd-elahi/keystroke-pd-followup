@@ -1,0 +1,61 @@
+check,labels,seed,exposed,auc,represented
+random replacement,reported,0,0.5,0.7226250000000001,
+random replacement,reported,0,1.0,0.8870000000000001,
+random replacement,reported,1,0.5,0.7697499999999999,
+random replacement,reported,1,1.0,0.9410833333333333,
+random replacement,reported,2,0.5,0.7076666666666667,
+random replacement,reported,2,1.0,0.8471458333333333,
+random replacement,reported,3,0.5,0.6929583333333333,
+random replacement,reported,3,1.0,0.9,
+random replacement,reported,4,0.5,0.653625,
+random replacement,reported,4,1.0,0.9101666666666668,
+random replacement,reported,5,0.5,0.7261041666666667,
+random replacement,reported,5,1.0,0.8701041666666667,
+random replacement,reported,6,0.5,0.7500833333333334,
+random replacement,reported,6,1.0,0.8829166666666668,
+random replacement,reported,7,0.5,0.6767083333333332,
+random replacement,reported,7,1.0,0.8941250000000001,
+random replacement,reported,8,0.5,0.7156666666666667,
+random replacement,reported,8,1.0,0.8684166666666666,
+random replacement,reported,9,0.5,0.6460416666666667,
+random replacement,reported,9,1.0,0.9424166666666667,
+random replacement,permuted,0,0.5,0.8013125000000001,
+random replacement,permuted,0,1.0,0.9450833333333334,
+random replacement,permuted,1,0.5,0.7147291666666666,
+random replacement,permuted,1,1.0,0.9196249999999999,
+random replacement,permuted,2,0.5,0.6986249999999999,
+random replacement,permuted,2,1.0,0.8814583333333333,
+random replacement,permuted,3,0.5,0.6319791666666668,
+random replacement,permuted,3,1.0,0.8715833333333333,
+random replacement,permuted,4,0.5,0.8329583333333334,
+random replacement,permuted,4,1.0,0.9023333333333333,
+random replacement,permuted,5,0.5,0.5680833333333333,
+random replacement,permuted,5,1.0,0.8533333333333333,
+random replacement,permuted,6,0.5,0.6130416666666667,
+random replacement,permuted,6,1.0,0.8783333333333333,
+random replacement,permuted,7,0.5,0.7378750000000001,
+random replacement,permuted,7,1.0,0.9397500000000001,
+random replacement,permuted,8,0.5,0.640125,
+random replacement,permuted,8,1.0,0.9054166666666668,
+random replacement,permuted,9,0.5,0.5522708333333334,
+random replacement,permuted,9,1.0,0.8963750000000001,
+without conflicting controls (96 accounts),reported,0,0.0,0.4732291666666667,0.0
+without conflicting controls (96 accounts),reported,0,0.5,0.7514583333333332,50.0
+without conflicting controls (96 accounts),reported,1,0.0,0.4334375,0.0
+without conflicting controls (96 accounts),reported,1,0.5,0.7588541666666666,50.0
+without conflicting controls (96 accounts),reported,2,0.0,0.42937499999999995,0.0
+without conflicting controls (96 accounts),reported,2,0.5,0.7134375,50.0
+without conflicting controls (96 accounts),reported,3,0.0,0.4494791666666666,0.0
+without conflicting controls (96 accounts),reported,3,0.5,0.6356249999999999,50.0
+without conflicting controls (96 accounts),reported,4,0.0,0.42156249999999995,0.0
+without conflicting controls (96 accounts),reported,4,0.5,0.7158333333333334,50.0
+without conflicting controls (96 accounts),reported,5,0.0,0.4635416666666667,0.0
+without conflicting controls (96 accounts),reported,5,0.5,0.7381249999999999,50.0
+without conflicting controls (96 accounts),reported,6,0.0,0.495625,0.0
+without conflicting controls (96 accounts),reported,6,0.5,0.7510416666666667,50.0
+without conflicting controls (96 accounts),reported,7,0.0,0.47302083333333333,0.0
+without conflicting controls (96 accounts),reported,7,0.5,0.7244791666666667,50.0
+without conflicting controls (96 accounts),reported,8,0.0,0.4298958333333333,0.0
+without conflicting controls (96 accounts),reported,8,0.5,0.6816666666666668,50.0
+without conflicting controls (96 accounts),reported,9,0.0,0.49468750000000006,0.0
+without conflicting controls (96 accounts),reported,9,0.5,0.6431250000000001,50.0

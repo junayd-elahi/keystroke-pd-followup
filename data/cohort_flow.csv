@@ -1,0 +1,14 @@
+step,n,pd,controls
+user records,227,169,58
+user records with keystrokes,217,162,55
+parsed keystroke events,9316858,6470658,2544140
+events linked to a user record,9014798,6470658,2544140
+events after timing filters,9000138,6456957,2543181
+"events from accounts with 2,000+ keystrokes",8948697,6419181,2529516
+extra copies of identical rows,178166,154192,23974
+participant-level cohort,131,98,33
+months with 500+ keystrokes,411,316,95
+monthly cohort months,378,294,84
+monthly cohort,98,76,22
+controls with a diagnosis year,3,0,3
+"of those, in the monthly cohort",2,0,2

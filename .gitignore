@@ -3,3 +3,6 @@ __pycache__/
 results/*.csv
 *.pkl
 .idea/
+data/matching_accounts.csv
+data/matching_subsample.csv
+data/table3_all_pairs.csv

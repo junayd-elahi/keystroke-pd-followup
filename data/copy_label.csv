@@ -1,0 +1,5 @@
+labels,split,auc
+reported,"record-wise, first seed",0.916662082717365
+reported,"subject-wise, mean of ten seeds",0.44021123124878236
+equal probability,"record-wise, first seed",0.929221741651378
+equal probability,"subject-wise, first seed",0.4905186616793441

@@ -4,7 +4,7 @@ For my undergraduate dissertation, I used everyday typing data to investigate wh
 
 **Could the model still score highly if I gave each person a random label?**
 
-Yes. When I split the data by monthly record, the same person could appear in training and testing. Over ten five-fold splits, a random forest averaged **0.944 AUC on reported PD status**, and 40 shuffled-label runs (four per split) averaged **0.949**. When I kept each person entirely in one fold, the ten splits averaged **0.380**, and 100 label shuffles, each averaged over the same ten splits, averaged **0.497**.
+Yes. When I split the data by monthly record, the same person could appear in training and testing. Across ten five-fold runs, a random forest averaged **0.944 AUC on reported PD status**. Four label shuffles per seed gave 40 runs averaging **0.949**. When I kept each person entirely in one fold, the mean fell to **0.380**. I repeated this with 100 label shuffles, rebuilding the folds using the same ten random seeds each time. The average was **0.497**.
 
 ## Why the split matters
 

@@ -1,0 +1,3 @@
+analysis,participants,auc,ci_low,ci_high
+pooled held-out probabilities,131,0.5117501546072974,0.4029066171923315,0.6196660482374767
+without conflicting controls,128,0.5054649122807018,,

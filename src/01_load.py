@@ -10,7 +10,7 @@ def read_user(path):
             row[key.strip()] = value.strip()
     return row
 
-users = pd.DataFrame([read_user(p) for p in user_dir.glob("*.txt")])
+users = pd.DataFrame([read_user(p) for p in sorted(user_dir.glob("*.txt"))])
 print(users.shape)
 print(users["Parkinsons"].value_counts())
 
@@ -22,7 +22,7 @@ def read_keys(path):
         df[c] = pd.to_numeric(df[c],errors="coerce")
     return df
 
-keys = pd.concat([read_keys(p) for p in keys_dir.glob("*.txt")],ignore_index=True)
+keys = pd.concat([read_keys(p) for p in sorted(keys_dir.glob("*.txt"))],ignore_index=True)
 print(keys.shape)
 print(keys["User"].nunique(), "users with keystrokes")
 print(keys[["Hold", "Latency", "Flight"]].describe())

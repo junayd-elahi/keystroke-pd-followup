@@ -35,6 +35,7 @@ n = unique.groupby(["User", "Month"]).size()
 win_unique = features(unique.set_index(["User", "Month"]).loc[n[n >= 500].index].reset_index(), ["User", "Month"]).dropna()
 months = win_unique.groupby(level="User").size()
 win_unique = win_unique[win_unique.index.get_level_values("User").isin(months[months >= 2].index)].sort_index()
+assert win_unique.index.equals(win.index)
 
 x = StandardScaler().fit_transform(win_unique)
 d = pairwise_distances(x)

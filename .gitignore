@@ -6,7 +6,3 @@ results/*.csv
 data/matching_accounts.csv
 data/matching_subsample.csv
 data/table3_all_pairs.csv
-
-data/matching_accounts.csv
-data/matching_subsample.csv
-data/table3_all_pairs.csv

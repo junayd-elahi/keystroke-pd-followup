@@ -14,4 +14,4 @@ cv = RepeatedStratifiedKFold(n_splits=5, n_repeats=10, random_state=0)
 
 auc, perm_aucs, p = permutation_test_score(
     model, feats, y, cv=cv, scoring="roc_auc", n_permutations=200, random_state=0)
-print(f"Subject-wise AUC {auc:.3f}, shuffled-label mean {perm_aucs.mean():.3f}, p = {p:.3f}")
+print(f"Participant-level AUC {auc:.3f}, shuffled-label mean {perm_aucs.mean():.3f}, p = {p:.3f}")

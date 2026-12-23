@@ -1,0 +1,5 @@
+cohort,group,n,birth_year_known,median_birth_year,levodopa,median_retained_keystrokes
+full,PD,98,80,1948.0,65,17749.0
+full,control,33,29,1948.0,0,16951.0
+monthly,PD,76,61,1948.0,48,27543.5
+monthly,control,22,19,1951.0,0,44738.0

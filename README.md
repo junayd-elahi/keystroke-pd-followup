@@ -4,7 +4,7 @@ For my undergraduate dissertation, I used everyday typing data to investigate wh
 
 **Could the model still score highly if I gave each person a random label?**
 
-Yes. When I split the data by monthly record, the same person could appear in training and testing. Across ten splits, a random forest averaged **0.944 AUC on reported PD status and 0.949 on shuffled labels**. When I kept each person entirely in one fold, these fell to **0.380** and **0.497**.
+Yes. When I split the data by monthly record, the same person could appear in training and testing. Over ten five-fold splits, a random forest averaged **0.944 AUC on reported PD status**, and 40 shuffled-label runs (four per split) averaged **0.949**. When I kept each person entirely in one fold, the ten splits averaged **0.380**, and 100 label shuffles, each averaged over the same ten splits, averaged **0.497**.
 
 ## Why the split matters
 
@@ -115,6 +115,10 @@ Run the scripts below in numerical order, starting with `python src/01_load.py`,
 
 The scripts print results to the terminal and write intermediate pickle files and selected CSV tables to `data/`. Script 13 draws the figures into `figures/`. Rerunning them overwrites the corresponding outputs.
 
+Scripts 17 and 19 also write account-level and pair-level tables (`matching_accounts.csv`, `matching_subsample.csv` and `table3_all_pairs.csv`). These stay on your machine and are excluded from the repository by `.gitignore`.
+
+All random steps use fixed seeds: random forests use `random_state=0`, the record-wise and grouped splits use seeds 0 to 9 with five folds, and the matched experiment shuffles labels with seed 100 plus the run number.
+
 ## References
 
 - Warwick R. Adams (2017). [Tappy Keystroke Data, version 1.0.0](https://doi.org/10.13026/C2K08D).
@@ -127,4 +131,3 @@ The scripts print results to the terminal and write intermediate pickle files an
 ## Author
 
 Junayd Elahi | Independent researcher  
-Manuscript in preparation.

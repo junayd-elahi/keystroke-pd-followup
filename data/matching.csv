@@ -1,0 +1,7 @@
+test,count,of,chance_rate
+"first to last, all candidates",81,98,0.01020408163265306
+"first to last, same status only",84,98,0.020408163265306117
+"failed, correct account second",7,17,
+"failed, correct account third to fifth",7,17,
+"failed, correct account below fifth",3,17,
+131 participants share nearest neighbour's status,72,131,0.6201996476805637

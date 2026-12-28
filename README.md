@@ -4,7 +4,9 @@ For my undergraduate dissertation, I used everyday typing data to investigate wh
 
 **Could the model still score highly if I gave each person a random label?**
 
-Yes. When I split the data by monthly record, the same person could appear in training and testing. Over ten five-fold splits, a random forest averaged **0.944 AUC on reported PD status**, and 40 shuffled-label runs (four per split) averaged **0.949**. When I kept each person entirely in one fold, the ten splits averaged **0.380**, and 100 label shuffles, each averaged over the same ten splits, averaged **0.497**.
+Yes. When I split the data by monthly record, the same person could appear in training and testing. Across ten five-fold runs, a random forest averaged **0.944 AUC on reported PD status**. Shuffling labels between people gave **0.949** across 40 runs, four per split seed.
+
+When I kept each person's months together, mean AUC fell to **0.380**. For this grouped test I evaluated each of 100 label shuffles across all ten split seeds, rebuilding the folds for each assignment. The mean was **0.497**.
 
 ## Why the split matters
 
@@ -18,20 +20,26 @@ I wanted to predict PD in people the model had never seen. Recognising a returni
 
 Each time I added a test participant's first month to training, I removed another participant with the same label. This kept the training set size and class counts fixed. I repeated the comparison with PD labels shuffled across participants, preserving the overall class counts.
 
-| Test participants also seen in training | Reported PD status (AUC) | Shuffled labels (AUC) |
-|---|---:|---:|
-| 0 of 98 | 0.411 | 0.444 |
-| 25 of 98 | 0.554 | 0.587 |
-| 50 of 98 | 0.667 | 0.694 |
-| 98 of 98 | 0.887 | 0.909 |
+I first ran this comparison ten times. I then added 90 more label shuffles to check how much the results depended on the original ten.
 
-Scores rose at every step in all ten runs for both sets of labels. The table shows mean AUC across ten runs of five-fold cross-validation. Counts reflect rounding within each fold. [View the results for every run](data/matched_dose.csv).
+| Test participants also seen in training | Reported PD status (10 runs) | First 10 shuffles | All 100 shuffles |
+|---|---:|---:|---:|
+| 0 of 98 | 0.411 | 0.444 | 0.502 |
+| 25 of 98 | 0.554 | 0.587 | 0.620 |
+| 50 of 98 | 0.667 | 0.694 | 0.718 |
+| 98 of 98 | 0.887 | 0.909 | 0.907 |
+
+Each value is a mean ROC-AUC. I rounded the number of participants to include within each fold. In this matched experiment, each shuffle used one of ten split seeds in rotation. Within a run, the same last months were tested at all four levels of overlap.
+
+With all 100 shuffles, the model ranked participants at about chance when it had seen none of them (0.502). Once it had seen an earlier month from everyone, it scored **0.907 on the same arbitrary labels**. The score rose at every step in 97 runs and finished above its starting value in all 100. These runs reuse the same 98 participants.
+
+[Figure 2](figures/overlap_100.pdf) shows the ten runs with reported PD status alongside all 100 shuffles. The [original results](data/matched_dose.csv) contain the first ten runs. In the [extended results](data/matched_stress.csv), the 100 rows marked `shuffle` include those first ten shuffles. The other 90 rows are separate synthetic controls.
 
 ### Typing patterns were consistent across months
 
 For each of the 378 monthly records, I used 18 timing features to find its closest match among the other 377 records. **350 of 378 matches (92.6%)** came from the same participant. A random match would succeed about 1.1% of the time. The median intraclass correlation (ICC) across the 18 features was [0.93](data/icc.csv).
 
-The matches could reflect typing habits, hardware or recording conditions. I couldn't separate those contributions.
+I also compared each person's last eligible month with the first months of all 98 participants. The 18 features matched 81 people correctly. A histogram of where hold times fell within a 15.625 ms interval matched 34. When I added random noise of up to 7.8125 ms in either direction to hold times and latencies, the histogram matched just one to three people per draw. The full set of features still matched the same 81 people in [all six draws](data/phase.csv). Other hardware or recording effects could still contribute.
 
 ### Evidence for PD in unseen participants was inconclusive
 
@@ -60,6 +68,8 @@ I used [Tappy Keystroke Data v1.0.0](https://physionet.org/content/tappy/1.0.0/)
 
 The baseline includes 8,948,697 keystrokes. I calculated the mean, median and standard deviation of key hold times for each keyboard side and of the time between key presses for each of four directions (LL, LR, RL and RR).
 
+The [longest retained latency](data/sourcecheck.log) was 799.9 ms. I also [checked the record counts](data/linkage_check.csv). All 9,316,858 lines were accounted for. Linking by the identifier in each row gave 9,014,798 events with matching user records. Using the filename linked 73 more. Both approaches retained the same 131 participants after filtering. I used the row identifier throughout the analysis.
+
 ## Reproduce the analysis
 
 I ran the analysis on Windows with Python 3.14.0. From the repository root, activate a fresh virtual environment and install the pinned dependencies.
@@ -72,19 +82,31 @@ Download the [PhysioNet files](https://physionet.org/content/tappy/1.0.0/) and e
 
 Check the path with `python -m src.00_check`. The original release should report 622 keystroke files.
 
-To reproduce just the matched overlap table, run the following from the repository root. Script 05 imports the feature function from 03 directly.
+To reproduce the matched overlap table and Figure 2, run the following from the repository root. Script 05 imports the feature function from 03 directly.
 
 ```bash
 python src/01_load.py
 python src/02_clean.py
 python src/05_typingwindows.py
 python src/11_matched_dose.py
+python src/24_matched.py
+python src/28_plot_curve.py
+```
+
+Script 24 fits 3,800 random forests including the synthetic controls. It uses three workers by default. If you already have the results from 11 and 24, run 28 alone to redraw Figure 2. It checks that the first ten shuffled runs agree across both files.
+
+For the timing and linkage checks, run the following after 01, 02 and 05.
+
+```bash
+python src/25_phase.py
+python src/26_sourcecheck.py
+python src/27_linkage.py
 ```
 
 <details>
 <summary>Full pipeline and script order</summary>
 
-Run the scripts below in numerical order, starting with `python src/01_load.py`, but run 13 last because it draws figures from the tables that 08, 10, 11 and 14 write. The numbering skips 09 because the matched experiment in 11 replaced the earlier overlap analysis. Scripts 19 and 23 read the tables from 11 and 12.
+Run 01 to 12, then 14 to 27. Finish with 13 and 28. Script 13 uses the tables from 08, 10, 11 and 14. Script 28 uses the tables from 11 and 24. The numbering skips 09 because the matched experiment in 11 replaced the earlier overlap analysis. Scripts 19 and 23 read the tables from 11 and 12.
 
 | Script | Purpose |
 |---|---|
@@ -99,7 +121,7 @@ Run the scripts below in numerical order, starting with `python src/01_load.py`,
 | [10_thresholds.py](src/10_thresholds.py) | Repeat the baseline with thresholds from 250 to 8,000 keystrokes |
 | [11_matched_dose.py](src/11_matched_dose.py) | Vary participant overlap while holding training size and class counts fixed |
 | [12_potential_solution.py](src/12_potential_solution.py) | Test whether the spread of monthly features carries information about PD, against typing volume alone |
-| [13_figures.py](src/13_figures.py) | Draw the three paper figures from the CSV tables into `figures/` (run last) |
+| [13_figures.py](src/13_figures.py) | Draw Figures 1 and 3 and the original ten-run overlap plot |
 | [14_robustness.py](src/14_robustness.py) | Repeat record-wise splits over ten seeds with label permutations, and check the timer pattern and age |
 | [15_cohort_flow.py](src/15_cohort_flow.py) | Count participants, keystrokes and months at each cleaning step |
 | [16_variance.py](src/16_variance.py) | Split feature variance into status, between-participant and within-participant parts |
@@ -110,14 +132,19 @@ Run the scripts below in numerical order, starting with `python src/01_load.py`,
 | [21_adams_control.py](src/21_adams_control.py) | Supplement A: fit the LDA step inside training folds or on all labels |
 | [22_sensitivity.py](src/22_sensitivity.py) | Supplement B: record coverage, duplicate events and the most frequent hold times |
 | [23_cohorts_and_models.py](src/23_cohorts_and_models.py) | Supplement C: cohort descriptions, model sensitivity and Holm-adjusted p-values |
+| [24_matched.py](src/24_matched.py) | Run 100 matched label shuffles and 90 synthetic controls, saving [run-level results](data/matched_stress.csv) |
+| [25_phase.py](src/25_phase.py) | Repeat first-to-last month matching with [six draws of timing noise](data/phase.csv) |
+| [26_sourcecheck.py](src/26_sourcecheck.py) | Check [retained latencies](data/sourcecheck.log) overall and by direction |
+| [27_linkage.py](src/27_linkage.py) | Compare [record counts](data/linkage_check.csv) when linking events by row identifier or filename |
+| [28_plot_curve.py](src/28_plot_curve.py) | Draw [Figure 2](figures/overlap_100.pdf) from the reported labels and all 100 shuffles |
 
 </details>
 
-The scripts print results to the terminal and write intermediate pickle files and selected CSV tables to `data/`. Script 13 draws the figures into `figures/`. Rerunning them overwrites the corresponding outputs.
+The scripts print results to the terminal and write intermediate pickle files and selected CSV tables to `data/`. Scripts 13 and 28 draw the figures into `figures/`. Rerunning them overwrites the corresponding outputs.
 
 Scripts 17 and 19 also write account-level and pair-level tables (`matching_accounts.csv`, `matching_subsample.csv` and `table3_all_pairs.csv`). These stay on your machine and are excluded from the repository by `.gitignore`.
 
-All random steps use fixed seeds: random forests use `random_state=0`, the record-wise and grouped splits use seeds 0 to 9 with five folds, and the matched experiment shuffles labels with seed 100 plus the run number.
+The main experiments use fixed seeds. Random forests use `random_state=0`, the record-wise and grouped splits use seeds 0 to 9 with five folds, and the matched experiment shuffles labels with seed 100 plus the run number.
 
 ## References
 

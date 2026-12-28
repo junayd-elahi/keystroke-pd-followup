@@ -1,0 +1,17 @@
+max latency 799.9 over1s 0 over2s 0
+             max     size
+Direction                
+SS         799.1    75945
+SR         799.8   443422
+RS         799.8   550295
+SL         799.8   756945
+LS         799.8   934189
+RR         799.8  1250539
+LR         799.9  1479566
+RL         799.8  1580983
+LL         799.8  1876813
+usable latency max 799.9
+over1 s contribute to hold 0
+1,2s volume thresholds [(1000, 131), (2000, 131)]
+space to directions {'L': 3457796, 'R': 2730105}
+timing thresholds 4941.4 [449.2, 726.6, 793.9]

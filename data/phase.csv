@@ -1,0 +1,8 @@
+draw,timer_correct,all18_correct,changed_correctness_from_original,both_correct,hold_only,latency_only
+0,34,81,0,29,51,67
+1,1,81,0,1,52,68
+2,3,81,0,2,51,68
+3,1,81,0,1,50,68
+4,1,81,0,1,51,67
+5,1,81,0,1,51,67
+6,2,81,0,2,51,67
